@@ -189,10 +189,8 @@ dialog::backdrop{background:#0d164565;backdrop-filter:blur(4px)}
 .stories h3{margin:10px 0 14px;font-size:clamp(21px,1.9vw,28px);letter-spacing:-.035em;text-wrap:balance}
 .stories p,.solution{line-height:1.55}
 .stories p+p{margin-top:10px}
-.solution{margin-bottom:24px;padding:18px 22px;background:#f2f5ff;border-left:3px solid var(--blue);color:var(--ink);font-weight:550}
 @media(max-width:740px){
  .stories{grid-template-columns:1fr;gap:22px}
- .solution{padding:14px 16px}
 }
 @media(max-width:440px){
  .pitch{padding-top:14px}
@@ -213,3 +211,16 @@ dialog::backdrop{background:#0d164565;backdrop-filter:blur(4px)}
  .project-chain{flex-direction:column;align-items:flex-start;gap:4px}
  .project-chain svg{transform:rotate(90deg)}
 }
+.pitch p.solution{margin-top:12px;font-size:clamp(16px,1.22vw,18px);max-width:29em;line-height:1.45;letter-spacing:-.2px;color:var(--ink)}
+.comparison{border-top:1px solid var(--line)}
+.comparison-row{position:relative}
+.comparison-row a{display:inline-flex;align-items:center;gap:6px;color:var(--blue)}
+.comparison-row>a{position:absolute;top:0;left:0;height:62px;font:700 18px var(--display);color:var(--ink)}
+.comparison-row a:hover{text-decoration:underline;color:var(--blue)}
+.comparison-row summary{margin-left:auto;width:44px;height:62px;padding:0;justify-content:center;color:var(--blue)}
+.comparison-row h3{font-size:21px;letter-spacing:-.025em;margin:4px 0 10px}
+.comparison-row p{max-width:78ch;padding:0 0 12px;line-height:1.55}
+.comparison-row strong{display:block;color:var(--ink)}
+.comparison-row details a{margin-bottom:20px;font-size:14px}
+.comparison-row details a svg{transform:none}
+@media(max-width:740px){.pitch p.solution{font-size:15px;margin-inline:auto}}

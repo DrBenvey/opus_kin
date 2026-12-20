@@ -1,3 +1,4 @@
+import {Comparison} from './Comparison'
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,ArrowUpRight,ArrowDown,ArrowUp,ChevronRight,Menu,X,Globe2,Plus,Search,CodeXml,Cpu,MousePointer2,BookOpen} from 'lucide-react'
 import {content,type Id,type Translate} from './data'
@@ -94,6 +95,7 @@ function App({settings}:{settings:Settings}){
    <div className="eyebrow"><i/>{t('Люди, компании и проекты','People, companies and projects')}</div>
    <h1>{t('Находите людей','Find people')}<br/><em>{t('через проекты','through projects')}</em></h1>
    <p>{t('Впечатлил звук в зале? Найдите инженера по акустике и узнайте, кто может вас познакомить.','Love the sound in a concert hall? Find the engineer behind it and see who you know that could introduce you.')}</p>
+   <p className="solution">{t('В Social Chain исполнители отмечают проекты, которыми гордятся, а заказчики находят их по работе, которая говорит сама за себя.','On Social Chain, professionals share projects they’re proud of, and clients find them through work that speaks for itself.')}</p>
    <div className="actions"><a className="primary" href="#demo">{t('Попробовать демо','Explore the demo')}<ArrowRight size={19}/></a>
    <button className="secondary" onClick={()=>setPanel('concept')}><BookOpen size={18}/>{t('О проекте','The concept')}</button></div>
   </div>
@@ -118,7 +120,6 @@ function App({settings}:{settings:Settings}){
  </section>
  <section className="wrap block narrative" id="idea" aria-labelledby="idea-title">
   <h2 id="idea-title">{t('Как это работает','How it works')}</h2>
-  <p className="solution">{t('В Social Chain исполнители отмечают проекты, которыми гордятся, а заказчики находят их по работе, которая говорит сама за себя.','On Social Chain, professionals share projects they’re proud of, and clients find them through work that speaks for itself.')}</p>
   <div className="stories">
    <article>
     <div className="kicker">{t('Исполнитель','Professional')}</div>
@@ -171,6 +172,7 @@ function App({settings}:{settings:Settings}){
    <a className="link" href="#demo">{t('Сменить задачу','Change the task')}<ArrowUp size={16}/></a>
   </details>
  </section>
+ <Comparison t={t}/>
  <section id="faq"><div className="wrap block faq"><div><div className="kicker">FAQ</div><h2>{t('Частые вопросы','Common questions')}</h2></div>
   <div>{faq.map(([q,a],i)=><details key={i}><summary>{q}<Plus size={19}/></summary><p>{a}</p></details>)}</div>
  </div></section>
