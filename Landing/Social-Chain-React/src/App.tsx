@@ -93,12 +93,30 @@ function App({settings}:{settings:Settings}){
   <div className="pitch">
    <div className="eyebrow"><i/>{t('Люди, компании и проекты','People, companies and projects')}</div>
    <h1>{t('Находите людей','Find people')}<br/><em>{t('через проекты','through projects')}</em></h1>
-   <p>{t('Понравился звук в концертном зале? Узнайте, кто работал над акустикой и кто из ваших знакомых может вас представить.','Love the sound in a concert hall? Find the engineer behind it and see who you know that could introduce you.')}</p>
+   <p>{t('Впечатлил звук в зале? Найдите инженера по акустике и узнайте, кто может вас познакомить.','Love the sound in a concert hall? Find the engineer behind it and see who you know that could introduce you.')}</p>
    <div className="actions"><a className="primary" href="#demo">{t('Попробовать демо','Explore the demo')}<ArrowRight size={19}/></a>
    <button className="secondary" onClick={()=>setPanel('concept')}><BookOpen size={18}/>{t('О проекте','The concept')}</button></div>
   </div>
   <div className="illustration"><Sphere open={setPanel} t={t}/><div className="hint"><MousePointer2 size={15}/>{t('Нажмите на участника или проект','Select a person or a project')}</div></div>
  </div></section>
+ <section className="wrap problem" aria-labelledby="problem-title">
+  <h2 id="problem-title">{t('Какая проблема решается','The problem we solve')}</h2>
+  <div className="stories">
+   <article>
+    <div className="kicker">{t('Заказчик','Client')}</div>
+    <h3>{t('Как найти тех, кто это сделал?','How do I find the team behind this?')}</h3>
+    <p>{t('Я открываю ресторан. Недавно зашёл к соседям и весь ужин разглядывал зал. Тёплый свет, дубовые панели, барная стойка — именно такую атмосферу я хочу у себя.','I’m opening a restaurant. The other night I spent dinner admiring the place next door. The warm lighting, the oak panels, the bar — that’s exactly the atmosphere I want.')}</p>
+    <p>{t('Я мог бы неделями листать портфолио, но я уже выбрал команду. Осталось узнать, кто спроектировал этот зал и какая бригада воплотила проект.','I could spend weeks browsing portfolios, but I’ve already picked my team. I just need to know who designed this room and who built it.')}</p>
+   </article>
+   <article>
+    <div className="kicker">{t('Исполнитель','Professional')}</div>
+    <h3>{t('Хочу, чтобы меня нашли по моей работе','I want my work to lead clients to me')}</h3>
+    <p>{t('Эту барную стойку сделал я. Я вручную подбирал рисунок дуба, чтобы он переходил с одной панели на другую. Этой работой я горжусь.','I built that bar. I matched the oak grain by hand so it flows from one panel to the next. I’m proud of that work.')}</p>
+    <p>{t('На десятке сайтов моё резюме теряется среди сотен других. Я не хочу зависеть от сарафанного радио. Хочу, чтобы тот, кому понравилась стойка, мог сразу связаться со мной.','My résumé gets buried among hundreds of others on a dozen job sites. I don’t want to rely on word of mouth alone. Anyone who loves that bar should be able to reach me directly.')}</p>
+   </article>
+  </div>
+  <p className="connection">{t('В Social Chain у каждого проекта есть команда. Заказчик видит, кто за что отвечал, а исполнителя находят по работе, которая говорит сама за себя.','Social Chain connects each project to its team. Clients can see who did what, and professionals get discovered through their work.')}</p>
+ </section>
  <section className="wrap block" id="idea">
   <div className="kicker">{t('Как это работает','How it works')}</div>
   <h2>{t('От проекта к его команде','From a project to its team')}</h2>
