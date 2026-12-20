@@ -1,7 +1,7 @@
 import {Demo} from './Demo'
 import {Comparison} from './Comparison'
 import {useEffect,useRef,useState} from 'react'
-import {ArrowLeft,ArrowRight,ArrowUpRight,ArrowDown,ArrowUp,ChevronRight,Menu,X,Globe2,Plus,CodeXml,Cpu,MousePointer2,BookOpen} from 'lucide-react'
+import {ArrowLeft,ArrowRight,ArrowUpRight,ArrowDown,ArrowUp,ChevronRight,Menu,X,Globe2,Plus,MousePointer2,BookOpen} from 'lucide-react'
 import {content,type Id,type Translate} from './data'
 import {paint} from './network'
 import {neighbors} from './graph'
@@ -53,7 +53,7 @@ function App({settings}:{settings:Settings}){
   setPanel(trail[trail.length-1])
   setTrail(trail.slice(0,-1))
  }
- const sections=[['idea',t('Как это работает','How it works')],['demo',t('Демо','Demo')],['developers',t('Разработчикам','Developers')],['faq','FAQ']]
+ const sections=[['idea',t('Как это работает','How it works')],['demo',t('Демо','Demo')],['monetization',t('Монетизация','Monetization')],['faq','FAQ']]
  useEffect(()=>{
   try{language(localStorage.getItem('opuskin-lang')==='en')}catch{}
   const close=(e:KeyboardEvent)=>{if(e.key==='Escape')toggle(false)}
@@ -117,7 +117,7 @@ function App({settings}:{settings:Settings}){
    </article>
   </div>
  </section>
- <section className="wrap block narrative" id="idea" aria-labelledby="idea-title">
+ <section className="wrap narrative" id="idea" aria-labelledby="idea-title">
   <h2 id="idea-title">{t('Как это работает','How it works')}</h2>
   <div className="stories">
    <article>
@@ -142,19 +142,25 @@ function App({settings}:{settings:Settings}){
   </div>
  </section>
  <Demo t={t}/>
- <section id="developers" className="wrap block dev">
-  <div><div className="kicker">{t('Разработчикам','Developers')}</div>
-   <h2>{t('Открытые данные.','Open data.')}<br/>{t('Ваши сервисы.','Your services.')}</h2>
-   <p>{t('OpusKin задуман как общедоступный граф на блокчейне без единоличного владельца. Разные команды смогут строить продукты на одних и тех же связях.','OpusKin is designed as a public blockchain graph with no single owner. Independent teams can build different products on the same connections.')}</p>
-   {git('devgit')}
-  </div>
-  <div className="options">
-   <article><CodeXml/><div><h3>{t('Поиск по подписке','Search subscriptions')}</h3><p>{t('Объедините семантический поиск по описаниям с обходом графа. Предложите агентствам подбор команд, которые уже выполнили вместе два похожих проекта.','Combine semantic search with graph traversal. Offer agencies a way to find teams who have already delivered two similar projects together.')}</p><button className="link" onClick={()=>setPanel('concept')}>{t('Читать концепцию','Read the concept')}<ArrowRight size={17}/></button></div></article>
-   <article><Cpu/><div><h3>{t('Комиссия за публикацию','Publication fees')}</h3><p>{t('Для записи в цепь требуется вычислительная работа (Proof of Work). Автор может выполнить её сам или заплатить оператору, который предоставит мощности.','Publishing requires computational work (Proof of Work). Authors can do it themselves or pay an operator for computing power.')}</p></div></article>
+ <section id="monetization" className="wrap narrative" aria-labelledby="monetization-title">
+  <h2 id="monetization-title">{t('Монетизация','Monetization')}</h2>
+  <div className="stories">
+   <article>
+    <div className="kicker">{t('Майнеры','Miners')}</div>
+    <h3>{t('Комиссия за публикацию в блокчейне','Fees for publishing on the blockchain')}</h3>
+    <p>{t('Иван хочет разместить в OpusKin объявление о своих услугах и показать, как он сделал стойку для бара. По замыслу проекта, для публикации нужно выполнить вычисления (Proof of Work).','Ivan wants to advertise his services on OpusKin and show how he built the bar counter. Under the proposed model, publishing a record requires a computation known as proof of work.')}</p>
+    <p>{t('Если у Ивана не хватает вычислительной мощности, он сможет поручить публикацию майнеру. Майнер выполнит расчёты на своём оборудовании, разместит запись в блокчейне и получит от Ивана разовую комиссию.','If Ivan lacks the computing power, he can hire a miner. The miner would run the computation on their own hardware and publish the record on the blockchain. Ivan would pay the miner a one-time fee.')}</p>
+   </article>
+   <article>
+    <div className="kicker">{t('Независимые разработчики','Independent developers')}</div>
+    <h3>{t('Подписка на поиск и визуализацию графа','Subscriptions for graph search and visualization')}</h3>
+    <p>{t('Сеть ресторанов ищет столяра и дизайнера, которые вместе оформили хотя бы три заведения. Вручную сопоставлять сотни проектов долго. Поисковый сервис мог бы найти такие пары и показать на карте связей их общие работы и знакомых заказчику подрядчиков.','A restaurant group needs a woodworker and a designer who have worked together on at least three venues. Comparing hundreds of projects by hand takes time. A search service could identify matching pairs and map their shared projects and connections to contractors the client knows.')}</p>
+    <p>{t('Разработчики смогут создавать поисковые движки и интерактивные карты на основе открытого графа. Организации смогут оформить подписку на эти инструменты, а прямой доступ к данным мы планируем оставить бесплатным.','Developers could build search engines and interactive maps on the open graph and sell subscriptions to organizations. We plan to keep direct access to the data free.')}</p>
+   </article>
   </div>
  </section>
  <Comparison t={t}/>
- <section id="faq"><div className="wrap block faq"><div><div className="kicker">FAQ</div><h2>{t('Частые вопросы','Common questions')}</h2></div>
+ <section id="faq"><div className="wrap faq"><div><div className="kicker">FAQ</div><h2>{t('Частые вопросы','Common questions')}</h2></div>
   <div>{faq.map(([q,a],i)=><details key={i}><summary>{q}<Plus size={19}/></summary><p>{a}</p></details>)}</div>
  </div></section>
  </main>

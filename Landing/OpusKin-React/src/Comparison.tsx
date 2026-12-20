@@ -32,7 +32,7 @@ export function Comparison({t}:{t:Translate}){
    t('В Dapping можно бесплатно искать специалистов по навыкам, роли и местоположению. Фильтры по подтверждённому опыту работы доступны на платных тарифах Company и Ecosystem.','Dapping offers free search by skill, role and location. Filters for verified work history are available on the paid Company and Ecosystem plans.'),
    t('Команда сможет искать в одном графе и разработчика, и стоматолога для создания медицинского приложения. Независимые команды смогут предлагать бесплатные и платные инструменты для разных отраслей, а заказчик — выбирать между ними.','A team building a dental app could find a developer and a dentist in the same graph. Independent teams can offer free or paid tools across industries, giving clients a choice of providers.')]
  ]
- return <section className="wrap block narrative comparison" aria-labelledby="comparison-title">
+ return <section className="wrap narrative comparison" aria-labelledby="comparison-title">
   <h2 id="comparison-title">{t('Чем вы отличаетесь?','What sets OpusKin apart?')}</h2>
   <p className="scope">{t('Мы хотим объединить в одном графе людей любых профессий из любой страны — от кровельщика до стоматолога, от мастера маникюра до разработчика. Когда человек меняет отрасль или переезжает, его опыт остаётся с ним.','Our goal is one graph for every profession in every country, from roofers and dentists to nail artists and software developers. People can change industries or cross borders and take their track record with them.')}</p>
   <p className="scope" style={{marginTop:'1em'}}>

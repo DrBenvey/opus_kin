@@ -75,7 +75,7 @@ export function Demo({t}:{t:Translate}){
   if(id!==selected)setHistory(h=>[...h.slice(-49),id])
  }
  const [w,h]=compact?[360,350]:[1100,700]
- return <section id="demo" className="wrap block narrative explorer">
+ return <section id="demo" className="wrap narrative explorer">
   <div className="kicker">{t('Демо · вымышленные данные','Demo · fictional data')}</div>
   <h2>{t('Один граф, разные профессии','One graph, many professions')}</h2>
   <p>{t('Ева оформила бар в Тбилиси и сайт студии в Берлине. Выберите проект, чтобы увидеть всю команду, или человека, чтобы изучить его работы.','Eva designed a bar in Tbilisi and a studio website in Berlin. Select a project to meet the team or a person to see their work.')}</p>
