@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'Landing/Social-Chain-React/**'
+      - 'Landing/OpusKin-React/**'
       - '.github/workflows/landing.yml'
 
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: Landing/Social-Chain-React
+        working-directory: Landing/OpusKin-React
 
     steps:
       # Получение исходного кода
@@ -39,7 +39,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: Landing/Social-Chain-React/package-lock.json
+          cache-dependency-path: Landing/OpusKin-React/package-lock.json
 
       # Конфигурация GitHub Pages
       - name: Configure GitHub Pages
@@ -75,7 +75,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: Landing/Social-Chain-React/dist
+          path: Landing/OpusKin-React/dist
 
   deploy:
     needs: build

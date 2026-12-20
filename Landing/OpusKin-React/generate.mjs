@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url'
 import {resolve} from 'node:path'
 
 const settings = JSON.parse(await readFile('dist/site.json', 'utf8'))
-const tmp = await mkdtemp(resolve('.sc-render-'))
+const tmp = await mkdtemp(resolve('.opuskin-render-'))
 try {
   await build({
     publicDir: false,

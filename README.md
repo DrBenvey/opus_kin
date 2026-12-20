@@ -1,10 +1,10 @@
-# Social Chain (SC)
+# OpusKin
 
 [Модель графа](#модель-графа) · [Публикация и хранение](#публикация-и-хранение) · [Поиск](#поиск) · [Документация](#навигация-по-репозиторию) · [English](#english)
 
-**Social Chain** — проект открытого децентрализованного графа профессиональных связей. Его основа — публичные записи об участии людей и организаций в совместных проектах.
+**OpusKin** — проект открытого децентрализованного графа профессиональных связей. Его основа — публичные записи об участии людей и организаций в совместных проектах.
 
-Цель SC — дать независимым разработчикам общий источник данных для поиска специалистов, подбора команд и анализа сотрудничества между организациями. Каждый сервис сможет строить собственный индекс, определять критерии релевантности и объяснять результаты через конкретные проекты.
+Цель OpusKin — дать независимым разработчикам общий источник данных для поиска специалистов, подбора команд и анализа сотрудничества между организациями. Каждый сервис сможет строить собственный индекс, определять критерии релевантности и объяснять результаты через конкретные проекты.
 
 ## Модель графа
 
@@ -41,15 +41,15 @@
 
 | Документ | Содержание |
 | --- | --- |
-| [Docs/Concept.md](Docs/Concept.md) | Концепция Social Chain, принципы децентрализации и сценарии использования графа |
+| [Docs/Concept.md](Docs/Concept.md) | Концепция OpusKin, принципы децентрализации и сценарии использования графа |
 | [Поисковые сервисы](Docs/Concept.md#поисковые-сервисы) | Независимая индексация данных и модели монетизации поиска |
 | [Размещение записей за комиссию](Docs/Concept.md#размещение-записей-за-комиссию) | Вычислительная стоимость публикации и роль операторов |
 | [Вопросы и возражения](Docs/Concept.md#вопросы-и-возражения) | Доверие к данным, конфиденциальность и доступность истории |
-| [LICENSE](LICENSE) | Лицензия MIT на исходный код Social Chain |
+| [LICENSE](LICENSE) | Лицензия MIT на исходный код OpusKin |
 
 ## English
 
-**Social Chain** is a proposed decentralized graph of people, organizations and the projects they work on together. Each project is a distinct node, preserving the context of collaboration and making it possible to trace repeated work across teams.
+**OpusKin** is a proposed decentralized graph of people, organizations and the projects they work on together. Each project is a distinct node, preserving the context of collaboration and making it possible to trace repeated work across teams.
 
 The proposed architecture uses a blockchain to maintain a shared publication history. Independent services can build their own indexes, combine semantic search with graph traversal and cite the projects behind each result. A record establishes that a claim was published. Assessing the underlying work remains a separate task.
 

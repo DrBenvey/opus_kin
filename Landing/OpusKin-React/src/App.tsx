@@ -16,7 +16,7 @@ const positions: Partial<Record<Id,number[]>>={
 function Github(){
  return <svg viewBox="0 0 16 16" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.74c.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.88 3.76-3.66 3.96.29.25.54.74.54 1.49l-.01 2.29c0 .22.15.46.55.39A8 8 0 0 0 8 0Z"/></svg>
 }
-function Logo(){return <a className="brand" href="#top"><img src="./mark.svg" alt="" width="37" height="37"/>Social Chain</a>}
+function Logo(){return <a className="brand" href="#top"><img src="./mark.svg" alt="" width="37" height="37"/>OpusKin</a>}
 function Sphere({open,t}:{open:(id:Id)=>void;t:Translate}){
  const canvas=useRef<HTMLCanvasElement>(null)
  useEffect(()=>{if(canvas.current)paint(canvas.current)},[])
@@ -55,14 +55,14 @@ function App({settings}:{settings:Settings}){
  }
  const sections=[['idea',t('Как это работает','How it works')],['demo',t('Демо','Demo')],['developers',t('Разработчикам','Developers')],['faq','FAQ']]
  useEffect(()=>{
-  try{language(localStorage.getItem('sc-lang')==='en')}catch{}
+  try{language(localStorage.getItem('opuskin-lang')==='en')}catch{}
   const close=(e:KeyboardEvent)=>{if(e.key==='Escape')toggle(false)}
   window.addEventListener('keydown',close)
   return ()=>window.removeEventListener('keydown',close)
  },[])
  useEffect(()=>{
   document.documentElement.lang=en?'en':'ru'
-  document.title=t('Social Chain — открытый граф профессиональных связей','Social Chain — the open professional graph')
+  document.title=t('OpusKin — открытый граф профессиональных связей','OpusKin — the open professional graph')
  },[en])
  useEffect(()=>{
   if(panel && dialog.current){
@@ -84,7 +84,7 @@ function App({settings}:{settings:Settings}){
  <header id="top"><div className="wrap bar">
   <Logo/><nav className={menu?'open':''} aria-label={t('Разделы','Sections')}>{list}{git('inmenu')}</nav>
   <div className="utilities">
-   <button className="language" aria-label={en?'Переключить на русский':'Switch to English'} onClick={()=>{language(!en);try{localStorage.setItem('sc-lang',en?'ru':'en')}catch{}}}><Globe2 size={17}/>{en?'RU':'EN'}</button>
+   <button className="language" aria-label={en?'Переключить на русский':'Switch to English'} onClick={()=>{language(!en);try{localStorage.setItem('opuskin-lang',en?'ru':'en')}catch{}}}><Globe2 size={17}/>{en?'RU':'EN'}</button>
    {git('headgit')}<button className="burger" aria-label={t('Меню','Menu')} aria-expanded={menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button>
   </div>
  </div></header>
@@ -94,7 +94,7 @@ function App({settings}:{settings:Settings}){
    <div className="eyebrow"><i/>{t('Люди, компании и проекты','People, companies and projects')}</div>
    <h1>{t('Находите людей','Find people')}<br/><em>{t('через проекты','through projects')}</em></h1>
    <p>{t('Впечатлил звук в зале? Найдите инженера по акустике и узнайте, кто может вас познакомить.','Love the sound in a concert hall? Find the engineer behind it and see who you know that could introduce you.')}</p>
-   <p className="solution">{t('В Social Chain исполнители отмечают проекты, которыми гордятся, а заказчики находят их по работе, которая говорит сама за себя.','On Social Chain, professionals share projects they’re proud of, and clients find them through work that speaks for itself.')}</p>
+   <p className="solution">{t('В OpusKin исполнители отмечают проекты, которыми гордятся, а заказчики находят их по работе, которая говорит сама за себя.','On OpusKin, professionals share projects they’re proud of, and clients find them through work that speaks for itself.')}</p>
    <div className="actions"><a className="primary" href="#demo">{t('Попробовать демо','Explore the demo')}<ArrowRight size={19}/></a>
    <button className="secondary" onClick={()=>setPanel('concept')}><BookOpen size={18}/>{t('О проекте','The concept')}</button></div>
   </div>
@@ -145,7 +145,7 @@ function App({settings}:{settings:Settings}){
  <section id="developers" className="wrap block dev">
   <div><div className="kicker">{t('Разработчикам','Developers')}</div>
    <h2>{t('Открытые данные.','Open data.')}<br/>{t('Ваши сервисы.','Your services.')}</h2>
-   <p>{t('Social Chain задуман как общедоступный граф на блокчейне без единоличного владельца. Разные команды смогут строить продукты на одних и тех же связях.','Social Chain is designed as a public blockchain graph with no single owner. Independent teams can build different products on the same connections.')}</p>
+   <p>{t('OpusKin задуман как общедоступный граф на блокчейне без единоличного владельца. Разные команды смогут строить продукты на одних и тех же связях.','OpusKin is designed as a public blockchain graph with no single owner. Independent teams can build different products on the same connections.')}</p>
    {git('devgit')}
   </div>
   <div className="options">
@@ -168,12 +168,12 @@ function App({settings}:{settings:Settings}){
     <span>{nodes[id][0]}<small>{nodes[id][1]}</small></span><ChevronRight size={18}/>
    </button>)}
    <small className="disclaimer">{t('Демонстрационный граф. Все персонажи вымышлены.','Sample graph. All characters are fictional.')}</small></>}
-   {panel==='repo'&&<><Github/><h2 id="modal-title">{t('Проект на GitHub','Project on GitHub')}</h2><p>{t('Публичной ссылки на репозиторий пока нет. Изучите идею Social Chain и примеры сервисов, которые можно построить на графе.','The repository link is not public yet. Explore the idea behind Social Chain and the products you could build on the graph.')}</p><button className="primary" onClick={()=>setPanel('concept')}>{t('Открыть концепцию','Read the concept')}<ArrowRight/></button></>}
-   {panel==='concept'&&<><div className="kicker">{t('Концепция','Concept')}</div><h2 id="modal-title">Social Chain</h2>
+   {panel==='repo'&&<><Github/><h2 id="modal-title">{t('Проект на GitHub','Project on GitHub')}</h2><p>{t('Публичной ссылки на репозиторий пока нет. Изучите идею OpusKin и примеры сервисов, которые можно построить на графе.','The repository link is not public yet. Explore the idea behind OpusKin and the products you could build on the graph.')}</p><button className="primary" onClick={()=>setPanel('concept')}>{t('Открыть концепцию','Read the concept')}<ArrowRight/></button></>}
+   {panel==='concept'&&<><div className="kicker">{t('Концепция','Concept')}</div><h2 id="modal-title">OpusKin</h2>
     <p>{t('Контакты остались в Telegram, портфолио в соцсетях, опыт в резюме. Вы можете годами работать с одними и теми же людьми и ни разу не встретиться.','Contacts in chats, portfolios on social media, experience on a résumé. You can work with the same people for years and never meet.')}</p>
-    <h3>{t('От работы к людям','From work to people')}</h3><p>{t('В SC человек, компания и проект получают собственные карточки. Каждый решает, о каких работах рассказать. Участие в общем проекте связывает карточки, а поисковик помогает найти путь между ними.','People, businesses and projects have profiles. Everyone chooses which work to share. A project connects its participants and a search service can trace paths between them.')}</p>
+    <h3>{t('От работы к людям','From work to people')}</h3><p>{t('В OpusKin человек, компания и проект получают собственные карточки. Каждый решает, о каких работах рассказать. Участие в общем проекте связывает карточки, а поисковик помогает найти путь между ними.','People, businesses and projects have profiles. Everyone chooses which work to share. A project connects its participants and a search service can trace paths between them.')}</p>
     <h3>{t('Один граф, разные поисковики','One graph, many search engines')}</h3><p>{t('Архитектурному бюро важна история реконструкций, рекрутеру — опыт запуска платёжных систем. Для каждого можно построить свой поисковик, который понимает язык отрасли. Открытая история проектов остаётся общей.','Architects look for restoration projects. Recruiters may care about experience with payment systems. Each group can use a search engine fluent in its field, drawing on a shared history of projects.')}</p>
-    <h3>{t('Кто владеет сетью?','Who owns the network?')}</h3><p>{t('Идея SC в том, чтобы независимые участники хранили граф совместно. С ростом цепочки сложность публикации увеличивается, и операторы могут зарабатывать на выполнении вычислений для других участников.','Independent participants maintain the graph together. As the chain grows, publishing becomes more computationally demanding. Operators can earn fees by doing this work for others.')}</p>
+    <h3>{t('Кто владеет сетью?','Who owns the network?')}</h3><p>{t('Идея OpusKin в том, чтобы независимые участники хранили граф совместно. С ростом цепочки сложность публикации увеличивается, и операторы могут зарабатывать на выполнении вычислений для других участников.','Independent participants maintain the graph together. As the chain grows, publishing becomes more computationally demanding. Operators can earn fees by doing this work for others.')}</p>
     <a className="primary" href="#demo" onClick={()=>setPanel(null)}>{t('К демонстрации','Try the demo')}<ArrowDown size={18}/></a></>}
   </div>
  </dialog>
