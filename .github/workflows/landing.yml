@@ -1,0 +1,96 @@
+name: Deploy Landing
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Landing/Social-Chain-React/**'
+      - '.github/workflows/landing.yml'
+
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: read
+
+    defaults:
+      run:
+        working-directory: Landing/Social-Chain-React
+
+    steps:
+      # Получение исходного кода
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # Установка Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Landing/Social-Chain-React/package-lock.json
+
+      # Конфигурация GitHub Pages
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # Установка зависимостей
+      - name: Install dependencies
+        run: npm ci
+
+      # Автоматическое заполнение ссылок
+      - name: Configure site settings
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'
+
+          const file = 'public/site.json'
+          const site = JSON.parse(fs.readFileSync(file, 'utf8'))
+
+          site.github ||= process.env.GITHUB_SERVER_URL + '/' + process.env.GITHUB_REPOSITORY
+          site.url ||= process.env.PAGES_URL
+
+          fs.writeFileSync(file, JSON.stringify(site, null, 2))
+          JS
+
+      # Сборка React-приложения
+      - name: Build Landing
+        run: npm run build
+
+      # Загрузка результата сборки
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: Landing/Social-Chain-React/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # Публикация сайта
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
