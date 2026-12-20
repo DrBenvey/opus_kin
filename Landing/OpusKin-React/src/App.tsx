@@ -158,7 +158,14 @@ function App({settings}:{settings:Settings}){
   <div>{faq.map(([q,a],i)=><details key={i}><summary>{q}<Plus size={19}/></summary><p>{a}</p></details>)}</div>
  </div></section>
  </main>
- <footer className="wrap"><Logo/><button onClick={()=>setPanel('concept')}>{t('Концепция','Concept')}</button>{git('plain')}{settings.email&&<a href={'mailto:'+settings.email}>{t('Связаться','Contact')}</a>}<a className="back" href="#top">{t('Наверх','Back to top')}<ArrowUp size={16}/></a></footer>
+ <footer className="wrap">
+  <Logo/>
+  <button onClick={()=>setPanel('concept')}>{t('Концепция','Concept')}</button>
+  <a href={en?'./legal/en.html':'./legal/ru.html'} hrefLang={en?'en':'ru'}>{t('Правовая информация','Legal notice')}</a>
+  {git('plain')}
+  {settings.email&&<a href={'mailto:'+settings.email}>{t('Связаться','Contact')}</a>}
+  <a className="back" href="#top">{t('Наверх','Back to top')}<ArrowUp size={16}/></a>
+ </footer>
  <dialog ref={dialog} onClose={()=>setPanel(null)} onClick={e=>{if(e.target===dialog.current)setPanel(null)}} aria-labelledby="modal-title">
   <div className="sheet"><button className="close" aria-label={t('Закрыть','Close')} onClick={()=>setPanel(null)}><X/></button>
    {current&&<>{trail.length>0&&<button className="link prev-card" onClick={previousCard}><ArrowLeft size={17}/>{nodes[trail[trail.length-1]][0]}</button>}

@@ -91,7 +91,7 @@ summary::-webkit-details-marker{display:none}
 summary:hover{color:var(--blue)}
 details[open] svg{transform:rotate(45deg)}
 details p{padding:0 18px 24px 0}
-footer{padding-block:42px;gap:33px;font-size:15px}
+footer{padding-block:42px;flex-wrap:wrap;gap:18px clamp(16px,2.4vw,33px);font-size:15px}
 footer .brand{margin-right:auto}
 .plain{padding:0;border:0;background:none}
 .back{gap:7px}
