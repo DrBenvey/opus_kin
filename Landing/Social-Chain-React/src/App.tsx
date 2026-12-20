@@ -1,9 +1,10 @@
+import {Demo} from './Demo'
 import {Comparison} from './Comparison'
 import {useEffect,useRef,useState} from 'react'
-import {ArrowLeft,ArrowRight,ArrowUpRight,ArrowDown,ArrowUp,ChevronRight,Menu,X,Globe2,Plus,Search,CodeXml,Cpu,MousePointer2,BookOpen} from 'lucide-react'
+import {ArrowLeft,ArrowRight,ArrowUpRight,ArrowDown,ArrowUp,ChevronRight,Menu,X,Globe2,Plus,CodeXml,Cpu,MousePointer2,BookOpen} from 'lucide-react'
 import {content,type Id,type Translate} from './data'
 import {paint} from './network'
-import {findPath,neighbors} from './graph'
+import {neighbors} from './graph'
 
 export type Settings={github:string;email:string;url:string}
 type Panel=Id|'repo'|'concept'
@@ -38,12 +39,10 @@ function Sphere({open,t}:{open:(id:Id)=>void;t:Translate}){
  </div>
 }
 function App({settings}:{settings:Settings}){
- const [en,language]=useState(false),[menu,toggle]=useState(false),[panel,setPanel]=useState<Panel|null>(null),[selected,select]=useState(0)
+ const [en,language]=useState(false),[menu,toggle]=useState(false),[panel,setPanel]=useState<Panel|null>(null)
  const dialog=useRef<HTMLDialogElement>(null)
  const t:Translate=(ru,eng)=>en?eng:ru
- const {nodes,jobs,faq}=content(t)
- const [,query,who,why]=jobs[selected]
- const path=findPath('leaf',who)
+ const {nodes,faq}=content(t)
  const [trail,setTrail]=useState<Id[]>([])
  function follow(id:Id){
   if(current) setTrail(previous=>[...previous,current])
@@ -142,18 +141,7 @@ function App({settings}:{settings:Settings}){
    </article>
   </div>
  </section>
- <section id="demo" className="wrap demo">
-  <div className="kicker">{t('Демо • Вымышленные данные','Demo • Fictional data')}</div>
-  <h2>{t('Через кого познакомиться?','Who can introduce you?')}</h2>
-  <p>{t('Представьте, что вы открыли ресторан «Лист» и теперь ищете команду для концертного зала. Выберите, кто вам нужен.','Imagine you opened the Leaf restaurant and now need a team for a concert hall. Choose who you’re looking for.')}</p>
-  <div className="chips">{jobs.map(([name],i)=><button key={i} aria-pressed={i===selected} onClick={()=>select(i)}>{name}</button>)}</div>
-  <div className="example" aria-live="polite">
-   <div className="query"><Search size={22}/>{query}</div>
-   <div className="route">{path.map((id,i)=><div key={id}><button onClick={()=>setPanel(id)}>
-    <img loading="lazy" src={'./photos/'+id+'.jpg'} alt=""/><span><b>{nodes[id][0]}</b><small>{nodes[id][1]}</small></span></button>{i<path.length-1&&<ChevronRight/>}</div>)}</div>
-   <div className="reason"><p>{why}</p><button className="link" onClick={()=>setPanel(who)}>{t('Карточка специалиста','View profile')}<ArrowRight size={17}/></button></div>
-  </div>
- </section>
+ <Demo t={t}/>
  <section id="developers" className="wrap block dev">
   <div><div className="kicker">{t('Разработчикам','Developers')}</div>
    <h2>{t('Открытые данные.','Open data.')}<br/>{t('Ваши сервисы.','Your services.')}</h2>
@@ -164,13 +152,6 @@ function App({settings}:{settings:Settings}){
    <article><CodeXml/><div><h3>{t('Поиск по подписке','Search subscriptions')}</h3><p>{t('Объедините семантический поиск по описаниям с обходом графа. Предложите агентствам подбор команд, которые уже выполнили вместе два похожих проекта.','Combine semantic search with graph traversal. Offer agencies a way to find teams who have already delivered two similar projects together.')}</p><button className="link" onClick={()=>setPanel('concept')}>{t('Читать концепцию','Read the concept')}<ArrowRight size={17}/></button></div></article>
    <article><Cpu/><div><h3>{t('Комиссия за публикацию','Publication fees')}</h3><p>{t('Для записи в цепь требуется вычислительная работа (Proof of Work). Автор может выполнить её сам или заплатить оператору, который предоставит мощности.','Publishing requires computational work (Proof of Work). Authors can do it themselves or pay an operator for computing power.')}</p></div></article>
   </div>
-  <details className="graph-code">
-   <summary><span><CodeXml size={21}/>{t('Как демо находит связь','How the demo finds a connection')}</span><Plus size={19}/></summary>
-   <p>{t('Карточки образуют вершины графа. Участие в проекте или работа в студии связывает две вершины. Для поиска из ресторана «Лист» мы сначала проходим по его команде, затем по другим работам этих людей и их коллегам.','Profiles form the nodes. A project credit or a role at a studio connects two nodes. Starting at the Leaf restaurant, we visit its team, then their other work and the people involved.')}</p>
-   <pre><code>{JSON.stringify({from:'leaf',to:who,path},null,2)}</code></pre>
-   <p>{t('Здесь поиск в ширину находит один из кратчайших путей по локальным данным. В поисковом сервисе семантический поиск мог бы сначала подобрать специалистов по описанию задачи.','The demo uses breadth-first search on local data to find a shortest path. A search service could first use semantic search to match the brief to relevant specialists.')}</p>
-   <a className="link" href="#demo">{t('Сменить задачу','Change the task')}<ArrowUp size={16}/></a>
-  </details>
  </section>
  <Comparison t={t}/>
  <section id="faq"><div className="wrap block faq"><div><div className="kicker">FAQ</div><h2>{t('Частые вопросы','Common questions')}</h2></div>

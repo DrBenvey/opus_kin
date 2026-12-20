@@ -11,11 +11,6 @@ export function content(t:Translate){
   building:[t('Студия Forma','Forma Studio'),t('Компания','Company'),t('Архитектурное бюро. Заказчики ищут студию по её пространствам и команде.','An architecture practice discoverable through its spaces and team.')],
   leaf:[t('Ресторан «Лист»','Leaf restaurant'),t('Ваш проект','Your project'),t('Ваша команда открыла ресторан на берегу озера. Илья занимался светом, София — архитектурой.','Your team opened a lakeside restaurant. Ilya designed the lighting and Sofia the interior.')]
  }
- const jobs=[
-  [t('Акустика зала','Hall acoustics'),t('Кто делал звук на «Фабрике» и через кого мы можем познакомиться?','Who designed the sound at Factory Hall, and who can introduce us?'),'mike',t('Михаил специализируется на акустике залов. Ваш знакомый Илья тоже работал над «Фабрикой». Спросите у него, чем занимался Михаил.','Michael specialises in concert hall acoustics. Ilya also worked on Factory Hall. Ask him about Michael’s contribution.')],
-  [t('Архитектура','Architecture'),t('Как найти архитектора из Forma с опытом работы на старых фабриках?','How can I meet an architect at Forma who has worked on old factories?'),'anna',t('Анна работала над залом в здании бывшей фабрики. С Софией, архитектором вашего ресторана, её связывает студия Forma.','Anna worked on a venue in a former mill. Sofia, the architect of your restaurant, shares a connection with Anna through Forma.')],
-  [t('Дизайн','Design'),t('Кто создаёт указатели для зрителей и знаком с командой «Фабрики»?','Who designs signs for visitors and has worked with the Factory Hall team?'),'eva',t('Ева занимается навигацией в общественных пространствах. Вы можете уточнить у Ильи, работали ли они вместе на «Фабрике».','Eva specialises in wayfinding in public spaces. Ask Ilya if they worked together on Factory Hall.')]
- ] as const
  const faq=[
   [t('Что такое социальный граф?','What is a social graph?'),t('Это карта связей. В Social Chain у человека, компании и проекта есть своя карточка. Общий проект связывает участников и помогает проследить путь от знакомого человека до нужного специалиста.','A map of connections. People, companies and projects each have a profile. Shared work links participants and can lead you from a familiar face to a new specialist.')],
   [t('Можно ли доверять записям?','Can I trust the records?'),t('Участники сами описывают свой опыт. Блокчейн фиксирует публикацию, а достоверность сведений оцениваете вы. Общий проект даёт повод спросить о вкладе человека. Он сам по себе не доказывает личного знакомства.','Participants describe their own experience. The blockchain records the publication. You decide what to trust. A shared project gives you a lead, but does not prove a personal acquaintance.')],
@@ -24,7 +19,7 @@ export function content(t:Translate){
   [t('Зачем платить за публикацию?','Why spend resources on publishing?'),t('Вычислительная работа увеличивает цену массовых публикаций. Её можно выполнить самостоятельно или заказать за комиссию. С ростом сложности обновлять записи станет дороже. Рекламный спам всё равно возможен, и каждый поисковик сможет выбирать собственные фильтры.','Computational work raises the cost of bulk posting. You can do it yourself or pay an operator. As difficulty increases, updates also get more expensive. Advertising is still possible, and search services can set their own filters.')],
   [t('Можно ли уже добавить свой проект?','Can I add a project yet?'),t('Сейчас здесь можно изучить концепцию на вымышленных примерах. Демонстрация работает в браузере. Она не создаёт публичных записей и не отправляет запросы в блокчейн.','Explore the concept through fictional examples. The demo runs in your browser. It creates no public records and sends no blockchain requests.')]
  ]
- return {nodes, jobs, faq}
+ return {nodes, faq}
 }
 export type Id=keyof ReturnType<typeof content>['nodes']
 export const edges: [Id,Id][]=[
