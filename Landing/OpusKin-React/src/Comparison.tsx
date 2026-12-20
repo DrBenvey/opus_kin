@@ -35,6 +35,16 @@ export function Comparison({t}:{t:Translate}){
  return <section className="wrap block narrative comparison" aria-labelledby="comparison-title">
   <h2 id="comparison-title">{t('Чем вы отличаетесь?','What sets OpusKin apart?')}</h2>
   <p className="scope">{t('Мы хотим объединить в одном графе людей любых профессий из любой страны — от кровельщика до стоматолога, от мастера маникюра до разработчика. Когда человек меняет отрасль или переезжает, его опыт остаётся с ним.','Our goal is one graph for every profession in every country, from roofers and dentists to nail artists and software developers. People can change industries or cross borders and take their track record with them.')}</p>
+  <p className="scope" style={{marginTop:'1em'}}>
+   {t('Мы хотим сделать граф OpusKin открытым и децентрализованным. Независимые участники сети будут хранить копии графа, а любой разработчик сможет создать на его основе свой сервис.','We want OpusKin to be an open, decentralized graph. Independent participants will keep copies of the graph, and any developer will be able to build a service on top of it.')}
+  </p>
+  <p className="scope" style={{marginTop:'1em'}}>
+   <strong>{t('Пользоваться OpusKin можно будет бесплатно','You’ll be able to use OpusKin for free')}<sup>*</sup>.</strong>{' '}
+   {t('Вы сможете просматривать проекты и прослеживать связи между людьми и компаниями напрямую, без стороннего поискового сервиса.','You’ll be able to browse projects and follow connections between people and companies directly, without a third-party search engine.')}
+  </p>
+  <small style={{display:'block',margin:'0.75em 0 1.5em',lineHeight:1.55}}>
+   {t('* Для публикации записи без комиссии нужно будет выполнить вычисления (Proof of Work) на своём оборудовании. Если собственных мощностей не хватает, вычисления можно будет заказать за плату. Сторонние поисковые сервисы могут устанавливать свои тарифы.','* To publish a record without paying a fee, you’ll need to complete the proof of work on your own hardware. If you don’t have enough computing power, you can pay someone else to do it. Third-party search services may charge their own fees.')}
+  </small>
   {items.map(([name,url,source,title,limit,alternative])=>
    <div className="comparison-row" key={name}>
     <a href={url} target="_blank" rel="noopener noreferrer">{name}<ArrowUpRight size={16}/></a>
