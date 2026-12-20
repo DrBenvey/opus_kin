@@ -182,26 +182,34 @@ dialog::backdrop{background:#0d164565;backdrop-filter:blur(4px)}
  .example{padding:16px}
 }
 
-.problem{padding-top:clamp(24px,2.4vw,36px)}
-.problem h2{margin:0 0 22px;font-size:clamp(28px,3vw,44px)}
+.hero + .narrative{padding-top:clamp(24px,2.4vw,36px)}
+.narrative h2{margin:0 0 22px;font-size:clamp(28px,3vw,44px)}
 .stories{display:grid;grid-template-columns:1fr 1fr;gap:5%}
 .stories article{border-top:1px solid var(--line);padding-top:18px}
 .stories h3{margin:10px 0 14px;font-size:clamp(21px,1.9vw,28px);letter-spacing:-.035em;text-wrap:balance}
-.stories p,.connection{line-height:1.55}
+.stories p,.solution{line-height:1.55}
 .stories p+p{margin-top:10px}
-.connection{margin-top:24px;padding:18px 22px;background:#f2f5ff;border-left:3px solid var(--blue);color:var(--ink);font-weight:550}
+.solution{margin-bottom:24px;padding:18px 22px;background:#f2f5ff;border-left:3px solid var(--blue);color:var(--ink);font-weight:550}
 @media(max-width:740px){
  .stories{grid-template-columns:1fr;gap:22px}
- .connection{padding:14px 16px}
+ .solution{padding:14px 16px}
 }
 @media(max-width:440px){
  .pitch{padding-top:14px}
  .pitch h1{margin:12px 0}
  .actions{margin-top:16px}
  .actions>*{font-size:13px;padding:0 10px;gap:6px;min-height:44px}
- .problem h2{font-size:clamp(23px,6.8vw,28px);margin-bottom:14px}
+ .narrative h2{font-size:clamp(23px,6.8vw,28px);margin-bottom:14px}
  .stories article{padding-top:12px}
 }
 @media(max-width:380px){
  .actions svg,.eyebrow{display:none}
+}
+
+.project-chain{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;color:var(--blue);font-size:15px;font-weight:650}
+.project-chain small{display:block;color:var(--muted);font-weight:450;margin-top:4px}
+.project-chain svg{flex:none;width:18px}
+@media(max-width:1100px){
+ .project-chain{flex-direction:column;align-items:flex-start;gap:4px}
+ .project-chain svg{transform:rotate(90deg)}
 }

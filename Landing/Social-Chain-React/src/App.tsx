@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import {ArrowLeft,ArrowRight,ArrowUpRight,ArrowDown,ArrowUp,ChevronRight,Menu,X,Globe2,Plus,Search,CodeXml,Cpu,MousePointer2,Users,Building2,Boxes,BookOpen} from 'lucide-react'
+import {ArrowLeft,ArrowRight,ArrowUpRight,ArrowDown,ArrowUp,ChevronRight,Menu,X,Globe2,Plus,Search,CodeXml,Cpu,MousePointer2,BookOpen} from 'lucide-react'
 import {content,type Id,type Translate} from './data'
 import {paint} from './network'
 import {findPath,neighbors} from './graph'
@@ -99,7 +99,7 @@ function App({settings}:{settings:Settings}){
   </div>
   <div className="illustration"><Sphere open={setPanel} t={t}/><div className="hint"><MousePointer2 size={15}/>{t('Нажмите на участника или проект','Select a person or a project')}</div></div>
  </div></section>
- <section className="wrap problem" aria-labelledby="problem-title">
+ <section className="wrap narrative" aria-labelledby="problem-title">
   <h2 id="problem-title">{t('Какая проблема решается','The problem we solve')}</h2>
   <div className="stories">
    <article>
@@ -115,16 +115,31 @@ function App({settings}:{settings:Settings}){
     <p>{t('На десятке сайтов моё резюме теряется среди сотен других. Я не хочу зависеть от сарафанного радио. Хочу, чтобы тот, кому понравилась стойка, мог сразу связаться со мной.','My résumé gets buried among hundreds of others on a dozen job sites. I don’t want to rely on word of mouth alone. Anyone who loves that bar should be able to reach me directly.')}</p>
    </article>
   </div>
-  <p className="connection">{t('В Social Chain у каждого проекта есть команда. Заказчик видит, кто за что отвечал, а исполнителя находят по работе, которая говорит сама за себя.','Social Chain connects each project to its team. Clients can see who did what, and professionals get discovered through their work.')}</p>
  </section>
- <section className="wrap block" id="idea">
-  <div className="kicker">{t('Как это работает','How it works')}</div>
-  <h2>{t('От проекта к его команде','From a project to its team')}</h2>
-  <div className="steps">{[
-    [Users,t('Люди','People'),t('Расскажите о себе через работы, которыми гордитесь. Так заказчик сможет найти вас ещё до того, как опубликует вакансию.','Share the work you’re proud of. Clients can discover you before they even post an opening.')],
-    [Boxes,t('Проекты','Projects'),t('У каждой работы своя страница. От понравившегося здания, приложения или спектакля можно перейти к его создателям.','Each project has its own page. Start with a building, app or show you love, then explore the team behind it.')],
-    [Building2,t('Компании','Companies'),t('Посмотрите, с кем работала студия и какие проекты вы вместе можете обсудить. Возможно, вас уже есть кому познакомить.','See who worked with a studio and which projects you have in common. You may already know someone who can introduce you.')]
-   ].map(([Icon,title,desc],i)=><article key={i}><div className="tile"><Icon/></div><h3>{String(title)}</h3><p>{String(desc)}</p></article>)}</div>
+ <section className="wrap block narrative" id="idea" aria-labelledby="idea-title">
+  <h2 id="idea-title">{t('Как это работает','How it works')}</h2>
+  <p className="solution">{t('В Social Chain исполнители отмечают проекты, которыми гордятся, а заказчики находят их по работе, которая говорит сама за себя.','On Social Chain, professionals share projects they’re proud of, and clients find them through work that speaks for itself.')}</p>
+  <div className="stories">
+   <article>
+    <div className="kicker">{t('Исполнитель','Professional')}</div>
+    <h3>{t('Иван оставляет свою подпись под работой','Ivan puts his name to his work')}</h3>
+    <p>{t('Бар «Рубль и бокал» заказал Ивану дубовую стойку. Иван добавляет проект в свой профиль, указывает, для кого работал, и рассказывает, что сделал сам — от первых эскизов до подгонки панелей.','The Ruble & Glass bar commissioned Ivan to build an oak counter. He adds the project to his profile, names the client and describes his role, from sketching the design to fitting the panels.')}</p>
+    <p>{t('Так в социальном графе появляется связь между мастером, проектом и баром.','This connects the maker, the project and the bar in the social graph.')}</p>
+    <div className="project-chain">
+     <span>{t('Иван','Ivan')}<small>{t('Исполнитель','Professional')}</small></span>
+     <ArrowRight aria-hidden="true"/>
+     <span>{t('Проектирование барной стойки','Bar counter design')}<small>{t('Проект','Project')}</small></span>
+     <ArrowRight aria-hidden="true"/>
+     <span>{t('«Рубль и бокал»','Ruble & Glass')}<small>{t('Организация','Organization')}</small></span>
+    </div>
+   </article>
+   <article>
+    <div className="kicker">{t('Заказчик','Client')}</div>
+    <h3>{t('Ресторатор находит мастера по одной детали','One detail leads a restaurateur to Ivan')}</h3>
+    <p>{t('Ресторатору понравился интерьер «Рубля и бокала». Особенно запомнилась дубовая стойка. На странице бара он открывает проект стойки, переходит в профиль Ивана и видит все работы, которыми мастер поделился.','A restaurateur loves the interior at Ruble & Glass. The oak counter catches his eye. From the bar’s page, he opens the counter design project and follows the link to Ivan’s profile to see everything Ivan has shared.')}</p>
+    <p>{t('А кто придумал освещение и спроектировал зал? От страницы бара можно пойти по другим веткам графа, познакомиться со всей командой и выбрать, кого пригласить в свой ресторан.','Who designed the lighting and planned the dining room? Back on the bar’s page, the restaurateur can follow other connections, explore the whole team’s work and decide whom to bring on board for his own restaurant.')}</p>
+   </article>
+  </div>
  </section>
  <section id="demo" className="wrap demo">
   <div className="kicker">{t('Демо • Вымышленные данные','Demo • Fictional data')}</div>
