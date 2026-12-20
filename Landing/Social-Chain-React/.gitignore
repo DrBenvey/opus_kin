@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.sc-render-*/
+*.local
+.DS_Store
